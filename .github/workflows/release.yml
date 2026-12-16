@@ -30,10 +30,6 @@ jobs:
         run: |
           npm i
 
-      - name: Install CocoaPods
-        run: |
-          gem install cocoapods --no-document
-
       - name: Set Xcode version
         run: |
           sudo xcode-select -s /Applications/Xcode_${{ env.XCODE_VERSION }}.app/Contents/Developer
@@ -41,7 +37,6 @@ jobs:
       - name: Run semantic-release
         env:
           GITHUB_TOKEN: ${{ secrets.CAP_GH_RELEASE_TOKEN }}
-          COCOAPODS_TRUNK_TOKEN: ${{ secrets.COCOAPODS_TRUNK_TOKEN }}
         run: |
           npx semantic-release
 
