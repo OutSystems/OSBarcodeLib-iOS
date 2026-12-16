@@ -43,12 +43,6 @@
         "failComment": false,
         "releasedLabels": false
       }
-    ],
-    [
-      "@semantic-release/exec",
-      {
-        "publishCmd": "bash ./scripts/publish_cocoapods.sh ${nextRelease.version} \"OSBarcodeLib\""
-      }
     ]
   ]
 }
