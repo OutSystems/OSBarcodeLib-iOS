@@ -30,7 +30,7 @@ struct OSBARCScannerView: View {
     let torchOffAccessibilityLabel: String?
 
     /// Indicates if the device should vibrate when the scan button is toggled on.
-    var vibrateOnScan: Bool = true
+    var vibrateOnScan: Bool = false
 
     /// Frame of portion of the screen used for scanning.
     @State private var scanFrame: CGRect = .zero

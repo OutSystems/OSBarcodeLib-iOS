@@ -99,7 +99,7 @@ The method is composed of the following input parameters, contained inside `OSBA
 - **cancelButtonAccessibilityLabel**: The accessibility label (alternative text) read by screen readers for the cancel button. `Nil` or empty value means no accessibility label is set.
 - **torchButtonOnAccessibilityLabel**: The accessibility label read by screen readers for the torch button when the torch is on. `Nil` or empty value means no accessibility label is set.
 - **torchButtonOffAccessibilityLabel**: The accessibility label read by screen readers for the torch button when the torch is off. `Nil` or empty value means no accessibility label is set.
-- **vibrateOnScan**: Whether the device vibrates when a barcode is recognised or the scan button is toggled on. Defaults to `true`; set it to `false` to disable the vibration.
+- **vibrateOnScan**: Whether the device vibrates when a barcode is recognised or the scan button is toggled on. Defaults to `false` (no vibration); set it to `true` to enable the vibration.
 
 The method returns a `OSBARCScanResult structure`, containing:
 - **text**: The actual textual data that was scanned.
