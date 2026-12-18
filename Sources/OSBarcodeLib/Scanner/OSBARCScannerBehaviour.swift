@@ -40,7 +40,8 @@ final class OSBARCScannerBehaviour: OSBARCCoordinatable, OSBARCScannerProtocol {
         let barcodeDecoder = OSBARCCaptureOutputDecoder(
             scanResultBinding,
             shouldShowButton,
-            andHint: parameters.hint
+            andHint: parameters.hint,
+            vibrateOnScan: parameters.vibrateOnScan
         )
         let captureSessionManager = OSBARCCaptureSessionManager(
             parameters.cameraDirection,
@@ -57,7 +58,8 @@ final class OSBARCScannerBehaviour: OSBARCCoordinatable, OSBARCScannerProtocol {
             deviceType: UIDevice.current.userInterfaceIdiom.deviceTypeModel,
             cancelAccessibilityLabel: cancelAccessibilityLabel,
             torchOnAccessibilityLabel: torchOnAccessibilityLabel,
-            torchOffAccessibilityLabel: torchOffAccessibilityLabel
+            torchOffAccessibilityLabel: torchOffAccessibilityLabel,
+            vibrateOnScan: parameters.vibrateOnScan
         )
         let hostingController = OSBARCScannerViewHostingController(rootView: scannerView, parameters.scanOrientation)
         hostingController.modalPresentationStyle = .fullScreen

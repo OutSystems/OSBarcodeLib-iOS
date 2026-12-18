@@ -23,6 +23,9 @@ public struct OSBARCScanParameters {
     /// Optional accessibility label for the torch button when the torch is off. When `nil` or empty, no accessibility label is set.
     public let torchButtonOffAccessibilityLabel: String?
 
+    /// Whether the device vibrates when a barcode is recognised or the scan button is toggled on. Defaults to `false`.
+    public let vibrateOnScan: Bool
+
     public init(scanInstructions: String,
                 scanButtonText: String?,
                 cameraDirection: OSBARCCameraModel,
@@ -30,7 +33,8 @@ public struct OSBARCScanParameters {
                 hint: OSBARCScannerHint?,
                 cancelButtonAccessibilityLabel: String? = nil,
                 torchButtonOnAccessibilityLabel: String? = nil,
-                torchButtonOffAccessibilityLabel: String? = nil) {
+                torchButtonOffAccessibilityLabel: String? = nil,
+                vibrateOnScan: Bool = false) {
         self.scanInstructions = scanInstructions
         self.scanButtonText = scanButtonText
         self.cameraDirection = cameraDirection
@@ -39,5 +43,6 @@ public struct OSBARCScanParameters {
         self.cancelButtonAccessibilityLabel = cancelButtonAccessibilityLabel
         self.torchButtonOnAccessibilityLabel = torchButtonOnAccessibilityLabel
         self.torchButtonOffAccessibilityLabel = torchButtonOffAccessibilityLabel
+        self.vibrateOnScan = vibrateOnScan
     }
 }

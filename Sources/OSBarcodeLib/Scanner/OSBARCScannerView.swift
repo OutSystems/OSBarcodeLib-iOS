@@ -29,6 +29,9 @@ struct OSBARCScannerView: View {
     /// Accessibility label for the torch button when the torch is off. `Nil`/empty means no label is set (default behavior).
     let torchOffAccessibilityLabel: String?
 
+    /// Indicates if the device should vibrate when the scan button is toggled on.
+    var vibrateOnScan: Bool = false
+
     /// Frame of portion of the screen used for scanning.
     @State private var scanFrame: CGRect = .zero
     
@@ -71,7 +74,7 @@ struct OSBARCScannerView: View {
             buttonScanEnabled.toggle()
             // everytime `scanButtonSelection` changes, the notification is triggered so that the barcode detection can be enabled/disabled.
             NotificationCenter.default.post(name: .scanButtonSelection, object: buttonScanEnabled)
-            if buttonScanEnabled {
+            if buttonScanEnabled && vibrateOnScan {
                 AudioServicesPlaySystemSound(kSystemSoundID_Vibrate)
             }
         }, text: buttonText, isOn: buttonScanEnabled)
