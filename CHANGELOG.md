@@ -1,3 +1,10 @@
+# [3.1.0](https://github.com/OutSystems/OSBarcodeLib-iOS/compare/3.0.1...3.1.0) (2026-12-21)
+
+
+### Features
+
+* add vibrateOnScan option to control the vibration on scan ([#51](https://github.com/OutSystems/OSBarcodeLib-iOS/issues/51)) ([44b5fcd](https://github.com/OutSystems/OSBarcodeLib-iOS/commit/44b5fcd67ec8d0a745810c2a82749ec06fa2048b))
+
 ## [3.0.1](https://github.com/OutSystems/OSBarcodeLib-iOS/compare/3.0.0...3.0.1) (2026-11-03)
 
 
