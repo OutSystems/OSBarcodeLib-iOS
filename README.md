@@ -43,7 +43,7 @@ This library is to be used by the [Barcode Plugin](https://github.com/OutSystems
 
 > Replace `${version to use}` below with the version you want to use. Check the [Releases page](https://github.com/OutSystems/OSBarcodeLib-iOS/releases) for available versions.
 
-The library is also available as a Swift Package. Add the following to your `Package.swift` file:
+The library is distributed as a Swift Package, using the release tag as the version. Add the following to your `Package.swift` file:
 
 ```swift
 dependencies: [
@@ -51,7 +51,9 @@ dependencies: [
 ]
 ```
 
-The library is available on CocoaPods as `OSBarcodeLib`. The following is an example of how to insert it into a Cordova plugin (through the `plugin.xml` file).
+> **CocoaPods:** versions up to 3.0.1 are available on CocoaPods as `OSBarcodeLib`. Later versions are not published there, because the CocoaPods trunk is read-only. Use Swift Package Manager to get them. For example, the `vibrateOnScan` option, added in 3.1.0, is not available through CocoaPods.
+
+The following is an example of how to insert version 3.0.1 into a Cordova plugin that uses CocoaPods (through the `plugin.xml` file). Use `nospm="true"` so that the pod is only used by projects that don't use Swift Package Manager.
 
 ```xml
 <podspec>
@@ -60,18 +62,18 @@ The library is available on CocoaPods as `OSBarcodeLib`. The following is an exa
     </config>
     <pods use-frameworks="true">
         ...
-        <pod name="OSBarcodeLib" spec="${version to use}" />
+        <pod name="OSBarcodeLib" spec="3.0.1" nospm="true" />
         ...
     </pods>
 </podspec>
 ```
 
-It can also be included as a dependency on other podspecs.
+It can also be included as a dependency (version 3.0.1 or earlier) on other podspecs.
 
 ```ruby
 Pod::Spec.new do |s|
   ...
-  s.dependency 'OSBarcodeLib', '${version to use}'
+  s.dependency 'OSBarcodeLib', '3.0.1'
   ...
 end
 ```
